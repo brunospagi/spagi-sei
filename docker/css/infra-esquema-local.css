@@ -1,0 +1,29 @@
+@import url("infra-local.css");
+@import url("menu-local.css");
+
+.infraCorBarraSistema,
+.infraCorBarraLocalizacao,
+.infraCorBarraComandos {
+  background-color: #079cc2 !important;
+}
+
+.infraCorBarraSuperior {
+  color: #e9fbff !important;
+  background-color: #00698f !important;
+}
+
+.infraCorFundo,
+.infraCorpo {
+  background-color: #f3f7fb !important;
+}
+
+.infraCorTexto,
+.infraLabelObrigatorio,
+.infraLabelOpcional {
+  color: #1f2a36 !important;
+}
+
+.infraCorFundoEscuro,
+.infraCorBarraMenu {
+  background-color: #062833 !important;
+}

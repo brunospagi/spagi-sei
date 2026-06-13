@@ -1,0 +1,79 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "${APP_PORT:-8080}:80"
+    env_file:
+      - .env.example
+    environment:
+      SEI_BASE_URL: ${SEI_BASE_URL:-http://localhost:8080/sei}
+      SIP_BASE_URL: ${SIP_BASE_URL:-http://localhost:8080/sip}
+      SEI_ORG: ${SEI_ORG:-ABC}
+      SEI_PRODUCTION: ${SEI_PRODUCTION:-false}
+      SIP_PRODUCTION: ${SIP_PRODUCTION:-false}
+      SEI_DB_HOST: ${SEI_DB_HOST:-db}
+      SEI_DB_PORT: ${SEI_DB_PORT:-3306}
+      SEI_DB_NAME: ${SEI_DB_NAME:-sei}
+      SEI_DB_USER: ${SEI_DB_USER:-sei}
+      SEI_DB_PASSWORD: ${SEI_DB_PASSWORD:-sei}
+      SEI_DB_TYPE: ${SEI_DB_TYPE:-MySql}
+      SIP_DB_HOST: ${SIP_DB_HOST:-db}
+      SIP_DB_PORT: ${SIP_DB_PORT:-3306}
+      SIP_DB_NAME: ${SIP_DB_NAME:-sip}
+      SIP_DB_USER: ${SIP_DB_USER:-sip}
+      SIP_DB_PASSWORD: ${SIP_DB_PASSWORD:-sip}
+      SIP_DB_TYPE: ${SIP_DB_TYPE:-MySql}
+      MEMCACHED_HOST: ${MEMCACHED_HOST:-memcached}
+      MEMCACHED_PORT: ${MEMCACHED_PORT:-11211}
+      SEI_REPOSITORY_PATH: ${SEI_REPOSITORY_PATH:-/dados}
+      SOLR_URL: ${SOLR_URL:-http://solr:8983/solr}
+      JODCONVERTER_URL: ${JODCONVERTER_URL:-http://jodconverter:8080/converter/service}
+      MAIL_TYPE: ${MAIL_TYPE:-1}
+      MAIL_HOST: ${MAIL_HOST:-localhost}
+      MAIL_PORT: ${MAIL_PORT:-25}
+      MAIL_SECURITY: ${MAIL_SECURITY:-}
+      MAIL_AUTH: ${MAIL_AUTH:-false}
+      MAIL_USER: ${MAIL_USER:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      MAIL_PROTECTED_TO: ${MAIL_PROTECTED_TO:-}
+    depends_on:
+      - db
+      - memcached
+    volumes:
+      - sei_arquivos:/dados
+      - sei_temp:/opt/sei/temp
+      - sip_temp:/opt/sip/temp
+
+  db:
+    image: mysql:5.7
+    command:
+      - --character-set-server=latin1
+      - --collation-server=latin1_swedish_ci
+      - --sql-mode=
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
+      SEI_DB_NAME: ${SEI_DB_NAME:-sei}
+      SEI_DB_USER: ${SEI_DB_USER:-sei}
+      SEI_DB_PASSWORD: ${SEI_DB_PASSWORD:-sei}
+      SIP_DB_NAME: ${SIP_DB_NAME:-sip}
+      SIP_DB_USER: ${SIP_DB_USER:-sip}
+      SIP_DB_PASSWORD: ${SIP_DB_PASSWORD:-sip}
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./docker/mysql/init:/docker-entrypoint-initdb.d:ro
+
+  memcached:
+    image: memcached:1.6-alpine
+    command: memcached -m 256 -c 4096
+    ports:
+      - "${MEMCACHED_PORT_PUBLIC:-11211}:11211"
+
+volumes:
+  mysql_data:
+  sei_arquivos:
+  sei_temp:
+  sip_temp:

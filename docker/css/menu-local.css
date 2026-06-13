@@ -1,0 +1,339 @@
+div.infraMenu {
+  min-height: calc(100vh - 92px);
+  height: auto !important;
+  padding: 12px 10px 28px !important;
+  color: #dce8ec;
+  background: linear-gradient(180deg, #062833, #031d25) !important;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif !important;
+  font-weight: 600 !important;
+}
+
+#divInfraSidebarMenu,
+.infraSidebarMenu {
+  min-height: calc(100vh - 92px);
+  padding: 12px 10px 28px !important;
+  color: #dce8ec;
+  background: linear-gradient(180deg, #062833, #031d25) !important;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif !important;
+  font-weight: 650 !important;
+  overflow-y: auto;
+  scrollbar-color: rgba(255, 255, 255, .32) transparent;
+  scrollbar-width: thin;
+}
+
+#divInfraSidebarMenu::-webkit-scrollbar,
+.infraSidebarMenu::-webkit-scrollbar {
+  width: 9px;
+}
+
+#divInfraSidebarMenu::-webkit-scrollbar-thumb,
+.infraSidebarMenu::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, .24);
+  border-radius: 999px;
+}
+
+div.infraMenu ul {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#infraMenu,
+#infraMenu ul,
+.infraSidebarMenu ul {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+div.infraMenu ul li {
+  margin: 3px 0 !important;
+  list-style: none !important;
+}
+
+#infraMenu li,
+.infraSidebarMenu li {
+  margin: 3px 0 !important;
+  list-style: none !important;
+}
+
+div.infraMenu a,
+div.infraMenu a:link,
+div.infraMenu a:active,
+div.infraMenu a:visited {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px !important;
+  color: #dce8ec !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 10px;
+  text-decoration: none !important;
+  transition: background-color .14s ease, color .14s ease, transform .14s ease;
+}
+
+#infraMenu a,
+#infraMenu a:link,
+#infraMenu a:active,
+#infraMenu a:visited,
+.infraSidebarMenu a,
+.infraSidebarMenu a:link,
+.infraSidebarMenu a:active,
+.infraSidebarMenu a:visited {
+  display: flex !important;
+  min-height: 42px;
+  align-items: center;
+  gap: 10px;
+  padding-top: 9px !important;
+  padding-right: 12px !important;
+  padding-bottom: 9px !important;
+  color: #dce8ec !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 10px;
+  text-decoration: none !important;
+  font-size: 15px !important;
+  line-height: 1.2;
+  transition: background-color .14s ease, color .14s ease, transform .14s ease, box-shadow .14s ease;
+}
+
+div.infraMenu a:hover {
+  color: #fff !important;
+  background: #0d4050 !important;
+  transform: translateX(2px);
+}
+
+#infraMenu a:hover,
+#infraMenu a:focus,
+.infraSidebarMenu a:hover,
+.infraSidebarMenu a:focus {
+  color: #fff !important;
+  background: rgba(18, 87, 106, .88) !important;
+  box-shadow: inset 3px 0 0 #8cc63f;
+  transform: translateX(2px);
+}
+
+div.infraMenu a:focus {
+  box-shadow: 0 0 0 3px rgba(7, 150, 189, .28);
+}
+
+div.infraMenu img {
+  opacity: .92;
+  filter: brightness(0) invert(1);
+}
+
+#infraMenu a > img:first-child,
+.infraSidebarMenu a > img:first-child {
+  width: 24px !important;
+  height: 24px !important;
+  flex: 0 0 24px;
+  opacity: .94;
+  filter: brightness(0) invert(1);
+}
+
+#infraMenu a span,
+.infraSidebarMenu a span {
+  display: inline-block;
+  color: inherit !important;
+}
+
+#infraMenu ul a,
+.infraSidebarMenu ul ul a {
+  min-height: 34px;
+  padding-top: 7px !important;
+  padding-bottom: 7px !important;
+  color: #c8d8de !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+}
+
+.infraImgSetaMenu {
+  width: 10px !important;
+  height: auto !important;
+  margin-left: auto !important;
+  opacity: .78;
+  filter: brightness(0) invert(1);
+}
+
+#divInfraPesquisarMenu {
+  padding: 0 0 9px !important;
+}
+
+#txtInfraPesquisarMenu,
+.infraPesquisarMenu {
+  width: 100% !important;
+  height: 38px !important;
+  padding: 0 12px !important;
+  color: #26323d !important;
+  background: rgba(255, 255, 255, .96) !important;
+  border: 1px solid rgba(255, 255, 255, .18) !important;
+  border-radius: 9px !important;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, .16);
+  font-size: 15px !important;
+}
+
+.newLinksMenuPro {
+  margin-top: 8px !important;
+  color: #aee5f4 !important;
+  border: 1px solid rgba(174, 229, 244, .18) !important;
+}
+
+div.infraMenu {
+  width: 100% !important;
+  min-height: calc(100vh - 108px) !important;
+  height: 100% !important;
+  box-sizing: border-box;
+  padding: 16px 12px 28px !important;
+  background: linear-gradient(180deg, #062833 0%, #031d25 100%) !important;
+  border-right: 0 !important;
+  box-shadow: inset -1px 0 0 rgba(255, 255, 255, .06);
+  overflow: visible !important;
+}
+
+div.infraMenu ul {
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+}
+
+div.infraMenu ul li {
+  width: 100% !important;
+  margin: 3px 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+div.infraMenu a,
+div.infraMenu a:link,
+div.infraMenu a:active,
+div.infraMenu a:visited {
+  display: block !important;
+  min-height: 38px !important;
+  box-sizing: border-box;
+  padding: 9px 12px !important;
+  color: #dce8ec !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif !important;
+  text-decoration: none !important;
+  transition: background-color .14s ease, box-shadow .14s ease, color .14s ease, transform .14s ease;
+}
+
+div.infraMenu a:hover,
+div.infraMenu a:focus {
+  color: #fff !important;
+  background: rgba(18, 87, 106, .9) !important;
+  box-shadow: inset 3px 0 0 #8cc63f;
+  transform: translateX(2px);
+}
+
+div.infraItemMenu {
+  display: flex !important;
+  width: 100% !important;
+  min-height: 20px !important;
+  align-items: center;
+  gap: 10px;
+  overflow: visible !important;
+}
+
+div.infraRotuloMenu {
+  float: none !important;
+  width: auto !important;
+  flex: 1 1 auto;
+  color: inherit !important;
+  font-size: 15px !important;
+  font-weight: 650 !important;
+  line-height: 1.2 !important;
+}
+
+div.infraSetaMenu {
+  float: none !important;
+  width: 16px !important;
+  min-width: 16px !important;
+  margin-left: auto !important;
+  opacity: .86;
+}
+
+div.infraSetaMenu img {
+  width: 11px !important;
+  height: 11px !important;
+  border: 0 !important;
+  filter: brightness(0) invert(1);
+}
+
+div.infraMenu ul ul {
+  top: 0 !important;
+  left: calc(100% + 8px) !important;
+  min-width: 240px !important;
+  padding: 8px !important;
+  background: #082f3b !important;
+  border: 1px solid rgba(255, 255, 255, .12) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 18px 38px rgba(0, 0, 0, .26);
+}
+
+div.infraMenu::before {
+  content: var(--app-brand-name);
+  display: block;
+  margin: 0 0 14px;
+  padding: 4px 10px 14px;
+  color: #fff;
+  border-bottom: 1px solid rgba(255, 255, 255, .12);
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: -.08em;
+  line-height: 1;
+}
+
+div.infraMenu ul ul a,
+div.infraMenu ul ul a:link,
+div.infraMenu ul ul a:active,
+div.infraMenu ul ul a:visited {
+  min-height: 34px !important;
+  padding: 8px 10px !important;
+  color: #c8d8de !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+}
+
+.sm-infra,
+.sm-infra-vertical {
+  padding: 8px !important;
+  background: linear-gradient(180deg, #062833 0%, #031d25 100%) !important;
+  border-radius: 0 !important;
+}
+
+.sm-infra a,
+.sm-infra-vertical a,
+.sm-infra ul a {
+  color: #dce8ec !important;
+  background: transparent !important;
+  border-radius: 10px !important;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif !important;
+  font-size: 15px !important;
+  font-weight: 650 !important;
+}
+
+.sm-infra a:hover,
+.sm-infra a:focus,
+.sm-infra a:active,
+.sm-infra a.highlighted,
+.sm-infra-vertical a:hover,
+.sm-infra-vertical a:focus,
+.sm-infra-vertical a:active,
+.sm-infra-vertical a.highlighted {
+  color: #fff !important;
+  background: rgba(18, 87, 106, .9) !important;
+  box-shadow: inset 3px 0 0 #8cc63f;
+}
+
+.sm-infra ul {
+  padding: 8px !important;
+  background: #082f3b !important;
+  border: 1px solid rgba(255, 255, 255, .12) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 18px 38px rgba(0, 0, 0, .26) !important;
+}

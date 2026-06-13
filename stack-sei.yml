@@ -1,0 +1,144 @@
+version: "3.7"
+
+services:
+
+## --------------------------- SPAGI SISTEMAS --------------------------- ##
+
+  sei:
+    image: sei-app:latest
+
+    volumes:
+      - sei_arquivos:/dados
+      - sei_temp:/opt/sei/temp
+      - sip_temp:/opt/sip/temp
+
+    networks:
+      - SpagiSistemas
+
+    environment:
+      ## URLs de acesso
+      - SEI_BASE_URL=https://sei.spagisistemas.com.br/sei
+      - SIP_BASE_URL=https://sei.spagisistemas.com.br/sip
+      - SEI_ORG=SPAGI
+      - SEI_PRODUCTION=true
+      - SIP_PRODUCTION=true
+
+      ## Banco SEI
+      - SEI_DB_HOST=mysql_sei
+      - SEI_DB_PORT=3306
+      - SEI_DB_NAME=sei
+      - SEI_DB_USER=sei
+      - SEI_DB_PASSWORD=sei
+      - SEI_DB_TYPE=MySql
+
+      ## Banco SIP
+      - SIP_DB_HOST=mysql_sei
+      - SIP_DB_PORT=3306
+      - SIP_DB_NAME=sip
+      - SIP_DB_USER=sip
+      - SIP_DB_PASSWORD=sip
+      - SIP_DB_TYPE=MySql
+
+      ## Cache
+      - MEMCACHED_HOST=memcached_sei
+      - MEMCACHED_PORT=11211
+
+      ## Repositorio de arquivos
+      - SEI_REPOSITORY_PATH=/dados
+
+      ## Servicos opcionais
+      - SOLR_URL=http://solr:8983/solr
+      - JODCONVERTER_URL=http://jodconverter:8080/converter/service
+
+      ## E-mail
+      - MAIL_TYPE=1
+      - MAIL_HOST=localhost
+      - MAIL_PORT=25
+      - MAIL_SECURITY=
+      - MAIL_AUTH=false
+      - MAIL_USER=
+      - MAIL_PASSWORD=
+      - MAIL_PROTECTED_TO=
+
+    deploy:
+      mode: replicated
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == manager
+      labels:
+        - traefik.enable=true
+        - traefik.http.routers.sei.rule=Host(`sei.spagisistemas.com.br`)
+        - traefik.http.services.sei.loadbalancer.server.port=80
+        - traefik.http.routers.sei.service=sei
+        - traefik.http.routers.sei.tls.certresolver=letsencryptresolver
+        - traefik.http.routers.sei.entrypoints=websecure
+        - traefik.http.routers.sei.tls=true
+
+## --------------------------- MYSQL --------------------------- ##
+
+  mysql_sei:
+    image: mysql:5.7
+
+    command:
+      - --character-set-server=latin1
+      - --collation-server=latin1_swedish_ci
+      - --sql-mode=
+
+    volumes:
+      - sei_mysql_data:/var/lib/mysql
+      - ./docker/mysql/init:/docker-entrypoint-initdb.d:ro
+
+    networks:
+      - SpagiSistemas
+
+    environment:
+      - MYSQL_ROOT_PASSWORD=root
+
+    deploy:
+      mode: replicated
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == manager
+
+## --------------------------- MEMCACHED --------------------------- ##
+
+  memcached_sei:
+    image: memcached:1.6-alpine
+
+    command: memcached -m 256 -c 4096
+
+    networks:
+      - SpagiSistemas
+
+    deploy:
+      mode: replicated
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == manager
+
+## --------------------------- SPAGI SISTEMAS --------------------------- ##
+
+volumes:
+  sei_mysql_data:
+    external: true
+    name: sei_mysql_data
+
+  sei_arquivos:
+    external: true
+    name: sei_arquivos
+
+  sei_temp:
+    external: true
+    name: sei_temp
+
+  sip_temp:
+    external: true
+    name: sip_temp
+
+networks:
+  SpagiSistemas:
+    external: true
+    name: SpagiSistemas
